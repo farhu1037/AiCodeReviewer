@@ -1,5 +1,6 @@
 <template>
-  <div class="bg-[#16161a]/40 border border-gray-800 rounded-xl flex flex-col items-center justify-center p-8 min-h-125 h-full text-center">
+  <div >
+    <div v-if="!result" class="bg-[#16161a]/40 border border-gray-800 rounded-xl flex flex-col items-center justify-center p-8 min-h-125 h-full text-center">
     <!-- Visual Anchor Code Icon -->
     <div class="text-gray-700 mb-4">
       <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12">
@@ -13,4 +14,19 @@
       Paste your code, choose a review type, and click "Analyze Code" to get detailed feedback.
     </p>
   </div>
+
+  <div v-else class="space-y-6">
+    <scoreBoard  />
+    <AIsuggestions />
+    <IssuesList />
+  </div>
+  </div>
 </template>
+
+<script setup>
+import { storeToRefs } from 'pinia';
+import { useReviewStore } from '~/stores/review.store';
+
+const reviewStore = useReviewStore();
+const { result } = storeToRefs(reviewStore);  
+</script>

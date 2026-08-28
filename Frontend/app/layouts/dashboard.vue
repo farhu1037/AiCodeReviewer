@@ -11,18 +11,18 @@
         
         <!-- Navigation Links (Static) -->
         <nav class="flex items-center gap-6 text-sm text-gray-400">
-          <span class="flex items-center gap-1 text-violet-400 bg-violet-500/10 px-3 py-1.5 rounded-lg cursor-pointer">
+          <NuxtLink to="/dashboard" class="flex items-center gap-1 text-violet-400 bg-violet-500/10 px-3 py-1.5 rounded-lg cursor-pointer">
             <span class="text-xs">📊</span> Dashboard
-          </span>
-          <span class="flex items-center gap-1 hover:text-gray-200 cursor-pointer">
+          </NuxtLink>
+          <NuxtLink to="/new-review" class="flex items-center gap-1 hover:text-gray-200 cursor-pointer">
             <span class="text-xs">&lt;/&gt;</span> New Review
-          </span>
-          <span class="flex items-center gap-1 hover:text-gray-200 cursor-pointer">
+          </NuxtLink>
+          <NuxtLink class="flex items-center gap-1 hover:text-gray-200 cursor-pointer">
             <span class="text-xs">🕒</span> History
-          </span>
-          <span class="flex items-center gap-1 hover:text-gray-200 cursor-pointer">
+          </NuxtLink>
+          <NuxtLink class="flex items-center gap-1 hover:text-gray-200 cursor-pointer">
             <span class="text-xs">⚖️</span> Compare
-          </span>
+          </NuxtLink> 
         </nav>
       </div>
     </header>

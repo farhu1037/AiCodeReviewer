@@ -6,9 +6,9 @@
         <h1 class="text-2xl font-bold tracking-tight text-gray-100">Dashboard</h1>
         <p class="text-xs text-gray-500 mt-1">Your code review overview</p>
       </div>
-      <button class="bg-violet-600 hover:bg-violet-700 text-white font-medium text-sm px-4 py-2.5 rounded-lg shadow-lg shadow-violet-600/10 transition-colors flex items-center gap-1.5 self-start sm:self-auto">
+      <NuxtLink to="/new-review" class="bg-violet-600 hover:bg-violet-700 text-white font-medium text-sm px-4 py-2.5 rounded-lg shadow-lg shadow-violet-600/10 transition-colors flex items-center gap-1.5 self-start sm:self-auto">
         <span class="text-base font-light">+</span> New Review
-      </button>
+      </NuxtLink>
     </div>
 
     <!-- Metrics Grid -->

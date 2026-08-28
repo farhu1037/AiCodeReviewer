@@ -13,7 +13,13 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
         <!-- Left Side Input -->
-        <codeReviewInput />
+        <codeReviewInput 
+        v-model:code="code"
+        v-model:language="language" 
+        v-model:description="description"
+        v-model:title="title"
+        @analyze="handleSubmit"
+        />
         
         <!-- Right Side Output -->
         <codeReviewResult />
@@ -26,4 +32,18 @@
 definePageMeta({
   layout: "dashboard"
 })
+
+
+const { handleReview } = useReview()
+const title = ref("JS Code");
+const code = ref("");
+const language = ref('javascript')
+const reviewType = ref('full')
+const description = ref('This is javascript code')
+
+const handleSubmit = async () => {
+    const response = await handleReview({ code: code.value, language: language.value, reviewType: reviewType.value.toLowerCase(), description: description.value, title: title.value })
+    console.log(response);
+}
+
 </script>
