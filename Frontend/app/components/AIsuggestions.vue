@@ -13,7 +13,7 @@
 
       <!-- List -->
       <ul class="space-y-3 pl-1">
-        <li v-for="(item, index) in result.codeReview.strengths" :key="index" class="flex items-start gap-3">
+        <li v-for="(item, index) in review.strengths" :key="index" class="flex items-start gap-3">
           <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] mt-2 shrink-0"></span>
           <span class="text-gray-300 leading-snug">{{ item }}</span>
         </li>
@@ -32,7 +32,7 @@
 
       <!-- List -->
       <ul class="space-y-3 pl-1">
-        <li v-for="(item, index) in result.codeReview.recommendations" :key="index" class="flex items-start gap-3">
+        <li v-for="(item, index) in review.recommendations" :key="index" class="flex items-start gap-3">
           <span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B] mt-2 shrink-0"></span>
           <span class="text-gray-300 leading-snug">{{ item }}</span>
         </li>
@@ -43,9 +43,10 @@
 </template>
 
 <script setup>
-import { storeToRefs } from 'pinia';
-import { useReviewStore } from '~/stores/review.store';
-
-const reviewStore = useReviewStore();
-const { result } = storeToRefs(reviewStore);  
+defineProps({
+  review: {
+    type: Object,
+    required: true
+  }
+}) 
 </script>

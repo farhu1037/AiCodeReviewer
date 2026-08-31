@@ -1,11 +1,5 @@
-import axios from "axios";
+import api from "./api.service.ts";
 
-const API_URL = "http://localhost:5000";
-
-const api = axios.create({
-    baseURL: API_URL,
-    withCredentials: true
-});
 
 // Register user
 export const register = async (username: string, email: string, password: string) => {
@@ -21,6 +15,6 @@ export const login = async (email: string, password: string) => {
 
 // Logout user
 export const logout = async () => {
-    const response = await api.post("/api/auth/logout");
+    const response = await api.get("/api/auth/logout");
     return response.data;
 };  

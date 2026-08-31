@@ -9,3 +9,4 @@ definePageMeta({
     <LoginComponent />
   </div>
 </template>
+ 

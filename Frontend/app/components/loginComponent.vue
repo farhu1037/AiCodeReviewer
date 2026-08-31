@@ -3,14 +3,18 @@ const {handleLogin, isLoading} = useAuth()
 
 const email = ref('')
 const password = ref('')
+const errorMsg = ref('')
 
 const handleSubmit = async () => {
-  await handleLogin({email: email.value, password: password.value})
-
-  email.value = ""
-  password.value = ""
-
-  navigateTo("/dashboard")
+  errorMsg.value = ''
+  const res = await handleLogin({email: email.value, password: password.value})
+  if (res?.success) {
+    email.value = ""
+    password.value = ""
+    navigateTo("/dashboard")
+  } else {
+    errorMsg.value = res?.message || "Invalid credentials"
+  }
 }
   
 
@@ -36,6 +40,10 @@ const handleOAuth = (provider) => {
 
     <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4 sm:px-0">
       <div class="bg-[#12111a] border border-gray-900 rounded-2xl p-6 sm:p-10 shadow-2xl relative shadow-purple-950/10">
+        
+        <div v-if="errorMsg" class="mb-4 p-3 bg-red-900/40 border border-red-700 text-red-200 text-xs rounded-lg">
+          {{ errorMsg }}
+        </div>
         
         <!-- OAuth Social Buttons Wrapper -->
         <div class="grid grid-cols-2 gap-3 mb-6">

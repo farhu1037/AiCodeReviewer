@@ -1,20 +1,26 @@
-import axios from "axios"
-import { storeToRefs } from "pinia"
-import { useAuthStore } from "~/stores/auth.store";
-
-const api = axios.create({
-    baseURL: "http://localhost:5000",
-    withCredentials: true
-})
+import api from "./api.service.ts";
+import { useAuthStore } from "~/stores/auth.store.ts";
 
 export const review = async (code: string, language: string, reviewType: string, description: string, title: string) => {  
-    const authStore = useAuthStore();
-    const { token } = storeToRefs(authStore);
-    const response = await api.post("/api/review/", { code, language, reviewType, description, title }, {
-        headers: {
-            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNzk2NjZiMGYyNDllZDQwNzBlYzYxMCIsInNlc3Npb25JZCI6IjZhOGE4YjFhNWJiOGZiYzliMzcyNmM2MCIsImlhdCI6MTc4NzQ2NDQ3NCwiZXhwIjoxNzg3NDY4MDc0fQ.iJQAXeNALk71wCm-e5K4KFDxq66P18zmd2oq6TuHi2A`
-        }
-    })
-    return response.data
-}
+    const response = await api.post("/api/review/", { code, language, reviewType, description, title });
+    return response.data;
+};
+
+export const getReviews = async () => {
+    const response = await api.get("/api/review/");
+    return response.data;
+};
+
+//getReviewById
+export const getReviewById = async (id: string) => {
+    const response = await api.get(`/api/review/${id}`);
+    return response.data;
+};
+
+//deleteReview
+export const deleteReview = async (id: string) => {
+    const response = await api.delete(`/api/review/${id}`);
+    return response.data;
+};
+
  

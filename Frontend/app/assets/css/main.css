@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
-/* @theme {
-    --font-sans: "Roboto", sans-serif;
-} */
+@theme {
+    --font-sans: "Inter", sans-serif;
+    --font-display: "Poppins", sans-serif; 
+}
+
+h1,h2,h3 {
+    font-family: var(--font-display);
+}
+p, span {
+    font-family: var(--font-sans);
+}

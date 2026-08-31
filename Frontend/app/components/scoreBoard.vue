@@ -17,7 +17,7 @@
           <path
             class="text-[#10B981] transition-all duration-1000 ease-out"
             stroke-width="3.5"
-            :stroke-dasharray="`${result.codeReview.score}, 100`"
+            :stroke-dasharray="`${review.score}, 100`"
             stroke-linecap="round"
             stroke="currentColor"
             fill="none"
@@ -27,7 +27,7 @@
 
         <!-- Center Score Text -->
         <div class="absolute flex flex-col items-center justify-center text-center">
-          <span class="text-3xl font-extrabold tracking-tight text-white">{{ result.codeReview.score }}</span>
+          <span class="text-3xl font-extrabold tracking-tight text-white">{{ review.score }}</span>
           <span class="text-xs text-gray-500 font-medium">/ 100</span>
         </div>
       </div>
@@ -39,15 +39,15 @@
     <!-- Bottom Metrics Row -->
     <div class="grid grid-cols-5 gap-2 text-center pt-2">
       <div class="flex flex-col items-center">
-        <span class="text-2xl font-bold">{{ result.codeReview.qualityScore }}</span>
+        <span class="text-2xl font-bold">{{ review.qualityScore }}</span>
         <span class="text-xs font-medium text-gray-400 mt-1 truncate w-full">Quality</span>
       </div>
       <div class="flex flex-col items-center">
-        <span class="text-2xl font-bold">{{ result.codeReview.securityScore }}</span>
+        <span class="text-2xl font-bold">{{ review.securityScore }}</span>
         <span class="text-xs font-medium text-gray-400 mt-1 truncate w-full">Security</span>
       </div>
       <div class="flex flex-col items-center">
-        <span class="text-2xl font-bold">{{ result.codeReview.performanceScore }}</span>
+        <span class="text-2xl font-bold">{{ review.performanceScore }}</span>
         <span class="text-xs font-medium text-gray-400 mt-1 truncate w-full">Performance</span>
       </div>
       <div class="flex flex-col items-center">
@@ -63,9 +63,11 @@
 </template>
 
 <script setup>
-import { storeToRefs } from 'pinia';
-import { useReviewStore } from '~/stores/review.store';
+const prop = defineProps({
+    review: {
+        type: Object,
+        required: true
+    }
+})
 
-const reviewStore = useReviewStore();
-const { result } = storeToRefs(reviewStore);  
 </script>

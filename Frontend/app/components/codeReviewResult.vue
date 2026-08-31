@@ -16,9 +16,9 @@
   </div>
 
   <div v-else class="space-y-6">
-    <scoreBoard  />
-    <AIsuggestions />
-    <IssuesList />
+    <scoreBoard :review="result" />
+    <AIsuggestions :review="result" />
+    <IssuesList :review="result" />
   </div>
   </div>
 </template>
@@ -29,4 +29,5 @@ import { useReviewStore } from '~/stores/review.store';
 
 const reviewStore = useReviewStore();
 const { result } = storeToRefs(reviewStore);  
+console.log(result)
 </script>
