@@ -2,7 +2,7 @@
   <div>
     <ClientOnly>
       <div>
-        <label class="block text-xs font-medium text-gray-400 mb-1.5">Code</label>
+        <label class="block font-medium text-gray-400 mb-1.5">Code</label>
         <div class="w-full h-96">
           <CodeEditor v-model:value="code" :lang="language" theme="vs-dark" :options="editorOptions" class="w-full h-full"/>
         </div> 

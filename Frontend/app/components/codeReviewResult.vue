@@ -1,5 +1,9 @@
 <template>
-  <div >
+  <div>
+  <div v-if="isLoading" class="flex flex-col items-center justify-center min-h-100 text-gray-400">
+    <div class="animate-pulse font-medium">Loading reviews details...</div>
+  </div>
+  <div v-else>
     <div v-if="!result" class="bg-[#16161a]/40 border border-gray-800 rounded-xl flex flex-col items-center justify-center p-8 min-h-125 h-full text-center">
     <!-- Visual Anchor Code Icon -->
     <div class="text-gray-700 mb-4">
@@ -21,6 +25,7 @@
     <IssuesList :review="result" />
   </div>
   </div>
+  </div>
 </template>
 
 <script setup>
@@ -28,6 +33,5 @@ import { storeToRefs } from 'pinia';
 import { useReviewStore } from '~/stores/review.store';
 
 const reviewStore = useReviewStore();
-const { result } = storeToRefs(reviewStore);  
-console.log(result)
+const { result, isLoading } = storeToRefs(reviewStore);  
 </script>

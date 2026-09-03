@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full p-5 rounded-xl bg-[#12131C] border border-[#1E202E] shadow-md hover:border-[#2A2D40] transition-colors">
+  <div class="w-full p-4 rounded-xl bg-[#12131C] border border-[#1E202E] shadow-md hover:border-[#2A2D40] transition-colors">
     <div class="flex items-start justify-between gap-4">
       
       <div class="flex items-start gap-3.5">
@@ -23,31 +23,30 @@
             
             <!-- Dynamic Severity Badge -->
             <span 
-              class="px-2 py-0.5 text-xs font-medium rounded border capitalize"
+              class="px-2 py-0.5 text-xs font-medium rounded border capitalize hidden sm:block"
               :class="severityClasses"
             >
               {{ issue.severity }}
             </span>
 
             <!-- Category -->
-            <span class="text-sm font-semibold text-[#6366F1]">{{ issue.issueCategory }}</span>
+            <span class="text-sm font-semibold text-[#6366F1] hidden md:block">{{ issue.issueCategory }}</span>
 
             <!-- Line Number -->
             <span class="text-sm font-normal text-gray-500">Line {{ issue.issueLine }}</span>
           </div>
 
           <!-- Description -->
-          <p class="mt-2 text-sm text-gray-400 font-normal leading-relaxed">
+          <p v-show="visible" class="mt-2 text-sm text-gray-400 font-normal leading-relaxed">
             {{ issue.description }}
           </p>
         </div>
       </div>
 
       <!-- Expand Chevron -->
-      <button class="text-gray-500 hover:text-gray-300 transition-colors p-1" aria-label="Toggle details">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
+      <button @click="visible = !visible" class="text-gray-500 hover:text-gray-300 transition-colors p-1" aria-label="Toggle details">
+        <ChevronDown v-if="!visible" />
+        <ChevronUp v-else />
       </button>
 
     </div>
@@ -55,7 +54,9 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { ChevronDown, ChevronUp } from '@lucide/vue'
+
+const visible = ref(false)
 
 const props = defineProps({
   issue: {

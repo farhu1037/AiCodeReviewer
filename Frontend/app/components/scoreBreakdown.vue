@@ -1,11 +1,11 @@
 <template>
-  <div class="w-full md:w-80 flex flex-col gap-4">
+  <div class="w-full md:w-80 flex flex-col gap-4 mt-2 md:mt-4">
     <!-- Radial Average Score Ring -->
     <div
-      class="bg-[#13111C] border border-gray-800/80 rounded-xl p-6 flex flex-col items-center justify-center text-center"
+      class="bg-[#13111C] border border-gray-800/80 rounded-xl p-6 flex flex-col items-center justify-center text-center "
     >
       <h3
-        class="font-semibold text-sm text-gray-300 self-start mb-4 w-full text-left"
+        class="font-semibold text-sm text-gray-300 self-start mb-4 w-full text-center md:text-left"
       >
         Average Score
       </h3>
@@ -46,13 +46,13 @@
     </div>
 
     <!-- Languages Breakdown List -->
-    <div class="bg-[#13111C] border border-gray-800/80 rounded-xl p-6">
+    <div class="bg-[#13111C] border border-gray-800/80 rounded-xl p-4 mt-2 md:mt-4 sm:p-6">
       <h3
         class="font-semibold text-sm text-gray-300 mb-4 flex items-center gap-1.5"
       >
         <span class="text-xs"><TrendingUp color="blue"/></span> Languages
       </h3>
-      <div class="space-y-2">
+      <div v-if="languageStats.length > 0" class="space-y-2">
         <div
         v-for="language in languageStats"
   :key="language.language"
@@ -68,6 +68,9 @@
           >
         </div>
       </div>
+      <div v-else>
+        <p class="text-gray-500 text-center">No reviews found</p>
+      </div>
     </div>
   </div>
 </template>
@@ -80,7 +83,7 @@ const props = defineProps({
 });
 
 const averageScore = computed(() => {
-  const scores = props.reviews?.reviews ?? [];
+  const scores = props.reviews ?? [];
 
   if (!scores.length) return 0;
 
@@ -97,7 +100,7 @@ const strokeDashoffset = computed(() => {
 
 // Group reviews by language
 const languageStats = computed(() => {
-  const reviews = props.reviews?.reviews ?? [];
+  const reviews = props.reviews ?? [];
 
   const grouped = {};
 

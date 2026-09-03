@@ -7,13 +7,16 @@ export const useReviewStore = defineStore("review", () => {
     // const review = ref(null);
 
     const setReviews = (response: any) => {
-        reviews.value = response;
+        reviews.value = response.reviews;
     }
 
     const setReview = (response: any) => {
         result.value = response?.review || response?.codeReview || response;
-        console.log(result.value);
     }
 
-    return { result, isLoading, reviews, setReviews, setReview }
+    const resetReview = () => {
+        result.value = null;
+    }
+
+    return { result, isLoading, reviews, setReviews, setReview, resetReview }
 }) 

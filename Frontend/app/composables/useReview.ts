@@ -6,15 +6,16 @@ import { useReviewStore } from "~/stores/review.store.ts";
  
 export const useReview = () => {
     const reviewStore = useReviewStore();
-    const { isLoading, result } = storeToRefs(reviewStore);
+    const { isLoading } = storeToRefs(reviewStore);
 
 
     const handleReview = async ({code, language, reviewType, description, title}: {code: string, language: string, reviewType: string, description: string, title: string}) => {
         isLoading.value = true
         try {
             const response = await review(code, language, reviewType, description, title);
-            // result.value = response?.codeReview || response?.review || response;
             reviewStore.setReview(response)
+            await getAllReviews();
+            
         } catch (error: any) {
             throw createError({
                 statusCode: error?.response?.status || 500,
@@ -46,7 +47,6 @@ export const useReview = () => {
         isLoading.value = true
         try {
             const response = await fetchReviewById(id)
-            console.log("from composable: ", response);
             reviewStore.setReview(response);
         } catch (error: any) {
             throw createError({
@@ -75,5 +75,9 @@ export const useReview = () => {
         }
     }
 
-    return { handleReview, getAllReviews, handleRemoveReview, getReviewById } 
+    const resetReview = () => {
+        reviewStore.resetReview();
+    }
+
+    return { handleReview, getAllReviews, handleRemoveReview, getReviewById, resetReview } 
 }
