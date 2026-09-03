@@ -6,12 +6,17 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxt/fonts', '@pinia/nuxt'],
   css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:5000'
+    }
+  },
   app: {
     head: {
       htmlAttrs: {
         lang: 'en'
       },
-      title: 'AI Code Reviewer - Automated Code Quality & Security Audits',
+      title: 'Automated Code Quality & Security Audits',
       titleTemplate: '%s - AI Code Reviewer',
       meta: [
         { charset: 'utf-8' },

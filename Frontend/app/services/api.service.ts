@@ -1,7 +1,9 @@
 import axios from "axios";
 import { useAuthStore } from "~/stores/auth.store";
 
-const API_BASE_URL = "http://localhost:5000";
+
+const config = useRuntimeConfig();
+const API_BASE_URL = config.public.apiBase;
 
 const api = axios.create({
     baseURL: API_BASE_URL,
