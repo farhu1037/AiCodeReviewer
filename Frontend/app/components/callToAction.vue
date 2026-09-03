@@ -14,12 +14,16 @@
 
       <!-- Action element button interface -->
       <div>
-        <button class="bg-[#5350f6] hover:bg-[#423ed8] text-white px-8 py-3.5 rounded-lg font-medium text-base transition-all inline-flex items-center justify-center gap-2 group shadow-lg shadow-[#5350f6]/20">
-          Get Started Free
-          <span class="group-hover:translate-x-1 transition-transform font-mono">&rarr;</span>
-        </button>
+        <NuxtLink to="/login" class="bg-[#5350f6] hover:bg-[#423ed8] text-white px-8 py-3.5 rounded-lg font-medium text-base transition-all inline-flex items-center justify-center gap-2 group shadow-lg shadow-[#5350f6]/20">
+          Get Started Free  
+          <span class="group-hover:translate-x-1 transition-transform font-mono"><ArrowRight :size="18" /></span>
+        </NuxtLink>
       </div>
 
     </div>
   </section>
 </template>
+
+<script setup>
+import { ArrowRight } from '@lucide/vue';
+</script>
