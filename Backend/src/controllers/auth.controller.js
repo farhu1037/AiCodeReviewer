@@ -5,12 +5,15 @@ import bcrypt from "bcryptjs";
 import config from "../config/config.js";
 import crypto from "crypto"
 
+const isProduction = process.env.NODE_ENV === "production";
+
 const COOKIE_OPTIONS = {
     httpOnly: true,
-    secure: true,
-    sameSite: "strict",
+    secure: isProduction,
+    sameSite: isProduction ? "strict" : "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
 };
+
 
 const register = async (req, res) => {
     const { username, email, password } = req.body;
@@ -60,12 +63,15 @@ const register = async (req, res) => {
 
 const login = async (req, res) => {
     const { email, username, password } = req.body;
+    const identifier = email || username;
 
-    if ((!email && !username) || !password) {
+    if (!identifier || !password) {
         return res.status(400).json({ success: false, message: "Email or username and password are required" });
     }
 
-    const user = await userModel.findOne({ email });
+    const user = await userModel.findOne({
+        $or: [{ email: identifier }, { username: identifier }]
+    });
 
     if (!user) {
         return res.status(401).json({ success: false, message: "Invalid credentials" });
@@ -86,7 +92,7 @@ const login = async (req, res) => {
         user: user._id,
         userAgent: req.headers["user-agent"],
         ip: req.ip,
-    })
+    });
 
     const accessToken = jwt.sign({ id: user._id, sessionId: session._id }, config.JWT_SECRET, { expiresIn: "15m" });
 
@@ -102,6 +108,9 @@ const login = async (req, res) => {
 
 const getUser = async (req, res) => {
     const user = await userModel.findById(req.user.id);
+    if (!user) {
+        return res.status(404).json({ success: false, message: "User not found" });
+    }
     return res.status(200).json({
         success: true,
         user: { username: user.username, email: user.email }
@@ -180,8 +189,8 @@ const logout = async (req, res) => {
     })
     res.clearCookie("refreshToken", {
         httpOnly: true,
-        secure: true,
-        sameSite: "strict"
+        secure: isProduction,
+        sameSite: isProduction ? "strict" : "lax"
     });
 
     return res.status(200).json({
@@ -206,23 +215,19 @@ const logoutAll = async (req, res) => {
         }, { $set: { revoked: true } });
 
         res.clearCookie("refreshToken", {
-        httpOnly: true,
-        secure: true,
-        sameSite: "strict"
-    });
+            httpOnly: true,
+            secure: isProduction,
+            sameSite: isProduction ? "strict" : "lax"
+        });
 
     return res.status(200).json({
         success: true,
         message: "User logged out successfully"
     });
 
-    }catch(e) {
-
+    } catch (e) {
+        return res.status(401).json({ success: false, message: "Unauthorized or invalid refresh token" });
     }
-    
-
-    
-
 }
 
 export { register, login, refresh, logout, getUser, logoutAll };     
